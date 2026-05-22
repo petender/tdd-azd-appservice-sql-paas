@@ -1,0 +1,11 @@
+name: tdd-azd-appservice-sql-paas
+metadata:
+  template: tddazd-appservice-sql-paas@1.0.0
+infra:
+  provider: bicep
+  path: ./infra
+services:
+  web:
+    project: ./src/AppServiceSqlPaas.Web
+    host: appservice
+    language: csharp
