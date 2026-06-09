@@ -4,8 +4,3 @@ metadata:
 infra:
   provider: bicep
   path: ./infra
-services:
-  web:
-    project: ./src/AppServiceSqlPaas.Web
-    host: appservice
-    language: csharp
