@@ -9,7 +9,7 @@ A fully **PaaS** demo environment for a finance web application running on **Azu
 ```
 User → App Service (.NET) → Azure SQL Database
                 ↓
-         Key Vault (secrets)
+         Key Vault (vaulted configuration)
          Application Insights (telemetry)
 ```
 
@@ -21,6 +21,9 @@ User → App Service (.NET) → Azure SQL Database
 | Azure SQL Database | Financial data persistence |
 | Azure Key Vault | Secrets and connection string management |
 | Application Insights | APM and telemetry |
+
+> [!NOTE]
+> This repository provisions the PaaS infrastructure. It does not contain an application source package for `azd deploy`; deploy application code separately or add a `services` entry to `azure.yaml`.
 
 ## Quickstart
 
@@ -35,5 +38,5 @@ azd up
 
 - Managed Identity for service-to-service authentication
 - TLS 1.2 enforced on all endpoints
-- Azure SQL firewall rules restricted to App Service outbound IPs
-- Key Vault for secret management (no secrets in code)
+- Azure SQL firewall rules restricted to App Service outbound IPs (no broad Azure-service rule)
+- Key Vault deployment for secret storage; SQL uses passwordless managed identity
