@@ -27,12 +27,26 @@ User → App Service (.NET) → Azure SQL Database
 
 ## Quickstart
 
+Install Azure CLI and the .NET 10 SDK as well as `azd`. Sign in to both CLIs
+using the same Microsoft Entra user and subscription. The user must be able to
+configure the SQL server and read the App Service managed identity in Entra ID.
+The deployment machine must be able to reach Azure SQL on port 1433.
+
 ```bash
 git clone https://github.com/petender/tdd-azd-appservice-sql-paas.git
 cd tdd-azd-appservice-sql-paas
 azd init
+azd env set AZURE_SQL_ADMIN_IP YOUR_PUBLIC_IPV4
 azd up
 ```
+
+Replace `YOUR_PUBLIC_IPV4` with the public IPv4 address seen by Azure SQL, not a private LAN address. The
+post-provision hook temporarily allows that address, creates the App Service's
+database user and roles, and removes the temporary rule. Rerun `azd provision`
+after the App Service outbound IPs change. Existing SQL access may be disrupted
+while the original broad Azure-services firewall rule is removed.
+Enabling Key Vault purge protection is irreversible and can delay reuse of a
+vault name after deleting the environment.
 
 ## Security
 
