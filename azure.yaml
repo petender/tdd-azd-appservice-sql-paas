@@ -4,3 +4,12 @@ metadata:
 infra:
   provider: bicep
   path: ./infra
+
+hooks:
+  postprovision:
+    posix:
+      shell: sh
+      run: ./scripts/configure-sql-access.sh
+    windows:
+      shell: pwsh
+      run: ./scripts/configure-sql-access.ps1
